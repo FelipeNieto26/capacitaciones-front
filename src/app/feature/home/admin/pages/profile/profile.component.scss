@@ -1,0 +1,130 @@
+:host {
+  display: block;
+  padding: 24px 12px 32px;
+}
+
+.profile-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #eef2f6;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+  padding: 20px 20px 24px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.profile-header h2 {
+  margin: 0;
+  color: #0d47a1;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.back-link {
+  color: #0d6efd;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.badge-title {
+  font-weight: 700;
+  color: #374151;
+}
+
+.badge-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge-icon {
+  color: #f7b500;
+  font-size: 20px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.badge-empty {
+  color: #6b7280;
+}
+
+.progress-list {
+  border: 1px solid #eef2f6;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.progress-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.8fr;
+  gap: 12px;
+  padding: 10px 12px;
+  align-items: center;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.progress-row.header {
+  background: #f7f9fc;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.progress-row:last-child {
+  border-bottom: none;
+}
+
+.muted {
+  color: #6b7280;
+}
+
+.status {
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e5edff;
+  color: #0d47a1;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.status.iniciado {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.status.completado {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.loading,
+.error,
+.empty {
+  padding: 12px;
+  text-align: center;
+  color: #4b5563;
+}
+
+.error {
+  color: #b91c1c;
+}
+

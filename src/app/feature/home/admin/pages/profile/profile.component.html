@@ -1,0 +1,50 @@
+<section class="profile-card">
+  <header class="profile-header">
+    <div>
+      <h2>Mi perfil</h2>
+      <p class="subtitle">Histórico e insignias</p>
+    </div>
+    <a routerLink="/admin" class="back-link">← Volver</a>
+  </header>
+
+  @if (loading) {
+    <div class="loading">Cargando historial...</div>
+  } @else if (error) {
+    <div class="error">{{ error }}</div>
+  } @else {
+    <div class="badges">
+      <span class="badge-title">Insignias</span>
+      <div class="badge-list">
+        @if (completedCount() === 0) {
+          <span class="badge-empty">Aún no tienes cursos completados</span>
+        } @else {
+          @for (badge of badges(); track badge) {
+            <span class="badge-icon" aria-label="Curso completado">★</span>
+          }
+        }
+      </div>
+    </div>
+
+    <div class="progress-list">
+      <div class="progress-row header">
+        <span>Curso</span>
+        <span>Módulo</span>
+        <span>Estado</span>
+      </div>
+      @for (p of progresses; track p.courseId) {
+        <div class="progress-row">
+          <span>{{ p.courseName }}</span>
+          <span class="muted">{{ p.moduleName }}</span>
+          <span class="status"
+                [class.iniciado]="(p.status ?? '').toUpperCase().includes('INICI')"
+                [class.completado]="(p.status ?? '').toUpperCase().includes('COMPLET')">
+            {{ p.status || 'SIN ESTADO' }}
+          </span>
+        </div>
+      } @empty {
+        <div class="empty">No hay registros aún.</div>
+      }
+    </div>
+  }
+</section>
+

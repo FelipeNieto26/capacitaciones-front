@@ -1,0 +1,134 @@
+<header class="page-header">
+  <div class="page-header__content">
+    <div class="header-spacer"></div>
+    <h1 class="page-title">PORTAL CAPACITACIONES</h1>
+    <div class="header-actions">
+      <a class="profile-link" routerLink="/admin/perfil">Ver perfil</a>
+      <button class="logout-btn" (click)="logout()">Cerrar sesión</button>
+    </div>
+  </div>
+  <div class="header-stripe"></div>
+</header>
+
+<main class="modules-wrapper">
+  <section class="modules-card">
+    <div class="modules-card__header">
+      <span class="modules-card__label">MÓDULOS</span>
+    </div>
+
+    <ul class="modules-list">
+      @for (module of modules$ | async; track module.id) {
+        <li class="module-item" [class.active]="module.id === selectedModuleId">
+          <button type="button" class="module-toggle" (click)="toggleModule(module)">
+            <span class="module-name">{{ module.nombre }}</span>
+            @if (isAdmin) {
+              <button
+                type="button"
+                class="add-course-btn"
+                [disabled]="addingCourseForModule === module.id"
+                (click)="openAddCourse(module); $event.stopPropagation();"
+                aria-label="Agregar curso"
+              >+</button>
+            }
+          </button>
+
+          @if (module.id === selectedModuleId) {
+            <div class="courses-accordion">
+              @if (courses$ | async; as courses) {
+                <ul class="courses-list">
+                  @for (course of courses; track course.id) {
+                    <li class="course-item" [class.active]="course.id === selectedCourseId">
+
+                      <button type="button" class="course-header" (click)="selectCourse(course)">
+                        <div class="course-title">{{ course.name }}</div>
+                        <div class="course-desc">{{ course.description }}</div>
+                        @if (isAdmin) {
+                          <button
+                            type="button"
+                            class="edit-course-btn"
+                            (click)="openEditCourse(course); $event.stopPropagation();"
+                            aria-label="Editar curso"
+                          >✎</button>
+                        }
+                        @if (!progressByCourse[course.id]) {
+                          <button
+                            type="button"
+                            class="start-course-btn"
+                            [disabled]="loadingCourseId === course.id"
+                            (click)="startCourse(course); $event.stopPropagation();"
+                            aria-label="Iniciar curso"
+                          >▶</button>
+                        }
+                      </button>
+
+                      @if (selectedCourseId === course.id) {
+                        <div class="progress-panel">
+
+                          @if (loadingCourseId === course.id) {
+                            <div class="loading">Cargando estado...</div>
+                          } @else {
+
+                            <div class="status-row">
+                              <span class="status-label">Estado:</span>
+
+                              <span
+                                class="status-badge"
+                                [class.started]="progressByCourse[course.id] === 'INICIADO'"
+                                [class.finished]="progressByCourse[course.id] === 'COMPLETADO'"
+                              >
+                                {{ progressByCourse[course.id] || 'SIN ESTADO' }}
+                              </span>
+
+                              @if (progressByCourse[course.id] === 'COMPLETADO') {
+                                <span class="status-icon" aria-label="Curso completado">★</span>
+                              }
+                            </div>
+
+                            <div class="progress-actions">
+                              <label>
+                                <input
+                                  type="radio"
+                                  [name]="'progress-' + course.id"
+                                  [checked]="progressByCourse[course.id] === 'INICIADO'"
+                                  [disabled]="!isAdmin"
+                                  (change)="updateProgress(course.id, 'INICIADO')"
+                                >
+                                Iniciado
+                              </label>
+
+                              <label>
+                                <input
+                                  type="radio"
+                                  [name]="'progress-' + course.id"
+                                  [checked]="progressByCourse[course.id] === 'COMPLETADO'"
+                                  [disabled]="!isAdmin"
+                                  (change)="updateProgress(course.id, 'COMPLETADO')"
+                                >
+                                Completado
+                              </label>
+                            </div>
+
+                          }
+                        </div>
+                      }
+                    </li>
+                  } @empty {
+                    <li class="course-empty">No hay cursos para este módulo</li>
+                  }
+                </ul>
+              } @else {
+                <div class="loading">Cargando cursos...</div>
+              }
+            </div>
+          }
+        </li>
+      } @empty {
+        <li class="empty">No hay módulos</li>
+      }
+    </ul>
+  </section>
+
+  <div class="content-area">
+    <router-outlet></router-outlet>
+  </div>
+</main>
